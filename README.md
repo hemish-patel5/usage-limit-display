@@ -1,6 +1,6 @@
 # Usage Limit Tracker
 
-A local usage dashboard built with an ESP32-C3 SuperMini, 16x2 LCD, KY-040
+A local usage display built with an ESP32-C3 SuperMini, 16x2 LCD, KY-040
 rotary encoder, Rust/Axum server, and Firefox extension.
 
 <img width="1448" height="1086" alt="display" src="https://github.com/user-attachments/assets/409e79c1-3e8a-43be-9836-fd23d87d1d6c" />
@@ -8,6 +8,7 @@ rotary encoder, Rust/Axum server, and Firefox extension.
 It displays:
 
 - Current New Zealand date and time
+- PC Performance - CPU and RAM
 - Codex five-hour usage window
 - Codex weekly usage window
 - An observed ChatGPT image-generation restriction and its reset countdown
@@ -32,9 +33,6 @@ usage-limit-tracker/
 - Long press: return to date/time
 - 30 seconds without input: return to date/time
 
-The ESP32 polls every 30 seconds. Between polls, an active image countdown is
-decreased locally using `millis()` and updates on the LCD without extra HTTP
-requests.
 
 ## Build and test
 
@@ -50,9 +48,6 @@ cargo fmt --check
 cargo test
 cargo clippy --all-targets -- -D warnings
 
-# Firefox parser tests
-cd ..
-node firefox-extension/tests/limit-parser.test.js
 ```
 
 Upload the firmware with PlatformIO after the server address and Wi-Fi settings
